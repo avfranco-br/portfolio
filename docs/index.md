@@ -78,7 +78,7 @@ This site is my career portfolio: selected engagements, architecture philosophy,
 
 This portfolio reflects an ongoing exploration into how architecture, governance, operational intelligence, and AI native systems can evolve together to support sustainable organisational transformation.
 
-[LinkedIn](https://www.linkedin.com/in/avfranco/) | [Book an Intro Call](https://calendar.app.google/1cKarCCmCoNExvov7)
+[Submit Advisory Brief](contact.md#advisory-brief) | [Book an Intro Call](https://calendar.app.google/1cKarCCmCoNExvov7) | [LinkedIn](https://www.linkedin.com/in/avfranco/)
 
 ---
 

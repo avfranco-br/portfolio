@@ -287,6 +287,12 @@ Enable the decisions.
 Stay connected through delivery.
 Leave the organisation able to sustain and evolve the outcome.
 
+## Starting an Engagement
+
+If you are navigating an architectural decision, capability roadmap, or AI transformation initiative and would like to explore an advisory engagement through [Mostelli](https://mostelli.com){: target="_blank" rel="noopener" }:
+
+[Submit Advisory Brief](contact.md#advisory-brief){: .md-button .md-button--primary } [Book an Intro Call](https://calendar.app.google/1cKarCCmCoNExvov7){: .md-button target="_blank" rel="noopener" }
+
 ⸻
 
 © 2026 Alexandre Franco. Ideas-to-Life. All rights reserved.

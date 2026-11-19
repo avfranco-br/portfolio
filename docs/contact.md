@@ -23,6 +23,14 @@ I am particularly interested in discussing:
 *   Capability-driven enterprise transformation
 *   Platform thinking and strategic vendor decoupling
 
+## Advisory Brief
+
+If you are considering an **Enterprise Architecture or AI Transformation advisory engagement** through [Mostelli](https://mostelli.com){: target="_blank" rel="noopener" }, please share a brief overview of your context below. Capturing your scope, current maturity, urgency, and indicative budget upfront allows me to review your priorities before we speak and make our discovery call immediately productive.
+
+If the form does not load below, you can [open the Advisory Brief in a new tab](https://docs.google.com/forms/d/e/1FAIpQLSfbC5In3dfQEqJ1KScurZCWMcAU35xbM359o5LmJat39CvzCw/viewform?usp=pp_url&entry.1954282060=alexandrefranco.dev){: target="_blank" rel="noopener" }.
+
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfbC5In3dfQEqJ1KScurZCWMcAU35xbM359o5LmJat39CvzCw/viewform?embedded=true&usp=pp_url&entry.1954282060=alexandrefranco.dev" width="100%" height="950" frameborder="0" marginheight="0" marginwidth="0" loading="lazy" title="Mostelli Enterprise Architecture and AI Transformation Advisory Brief">Loading…</iframe>
+
 ## Contact Channels
 
 You are welcome to connect or review my work through the following channels:
