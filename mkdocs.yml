@@ -11,10 +11,10 @@ edit_uri: edit/main/docs/
 watch:
   - docs
   - overrides
-  - scripts
+  - src/scripts
 
 hooks:
-  - scripts/mkdocs_hooks.py
+  - src/scripts/mkdocs_hooks.py
 
 # Validation policy — declared in code so it survives anyone forgetting the CLI flag.
 # Each sub-option is set to `warn` so the corresponding check emits a warning,

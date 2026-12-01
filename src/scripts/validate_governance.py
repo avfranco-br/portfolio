@@ -205,7 +205,7 @@ def main():
         print(f"Found {len(ip_findings)} IP governance issues:")
         for ipf in ip_findings:
             print(f"  [IP WARNING] {ipf['file']}: {ipf['issue']}")
-        print("\nTip: Run `python scripts/validate_governance.py --fix-ip` to auto-annotate missing metadata.")
+        print("\nTip: Run `python src/scripts/validate_governance.py --fix-ip` to auto-annotate missing metadata.")
     else:
         print("All documentation pages meet IP classification and copyright footer standards.")
 

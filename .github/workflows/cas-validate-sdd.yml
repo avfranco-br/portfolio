@@ -6,7 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'mkdocs.yml'
-      - 'scripts/**'
+      - 'src/**'
       - 'governance/**'
       - '.cas/**'
 
@@ -47,7 +47,7 @@ jobs:
 
             # Structural paths require a spec
             if [[ $file == docs/* ]] || [[ $file == mkdocs.yml ]] || \
-               [[ $file == scripts/* ]] || [[ $file == governance/* ]] || \
+               [[ $file == src/* ]] || [[ $file == governance/* ]] || \
                [[ $file == .cas/* ]]; then
               HAS_STRUCTURAL_CHANGES=true
             fi

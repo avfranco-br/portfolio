@@ -1,4 +1,4 @@
-"""Tests for IP classification & copyright validation in scripts/validate_governance.py.
+"""Tests for IP classification & copyright validation in src/scripts/validate_governance.py.
 
 All unit tests use tmp_path fixtures to isolate test environments.
 The final integration test runs against the real repository docs/ directory.

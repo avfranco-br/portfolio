@@ -1,7 +1,7 @@
-"""Tests for scripts/validate_governance.py.
+"""Tests for src/scripts/validate_governance.py.
 
 The validator is imported as a module. Tests rely on the conftest fixture
-that prepends scripts/ to sys.path so the import resolves.
+that prepends src/scripts/ to sys.path so the import resolves.
 
 Each test uses tmp_path fixtures exclusively — no test touches the real
 docs/ directory of the repository.
@@ -289,7 +289,7 @@ def test_real_repo_passes_validation():
     findings = validate_terminology(str(policy), str(docs))
     assert findings == [], (
         f"Real repo has terminology drift: {findings}. "
-        f"Run `python scripts/validate_governance.py` for details."
+        f"Run `python src/scripts/validate_governance.py` for details."
     )
 
 

@@ -3,7 +3,7 @@
 Each fixture builds a self-contained filesystem under tmp_path so tests
 are hermetic and do not depend on the real docs/ tree.
 
-The repository-root conftest.py adds scripts/ to sys.path so we can
+The repository-root conftest.py adds src/scripts/ to sys.path so we can
 `from validate_governance import ...` here.
 """
 

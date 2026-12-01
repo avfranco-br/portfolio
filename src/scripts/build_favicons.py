@@ -1,6 +1,6 @@
 """Generate multi-size favicon assets from docs/assets/images/favicon.png (source).
 
-Run via `python scripts/build_favicons.py` or as part of `scripts/run_governance.sh`.
+Run via `python src/scripts/build_favicons.py` or as part of `src/scripts/run_governance.sh`.
 
 Outputs:
     docs/assets/images/favicon.png      (resampled to 32x32, optimised)
@@ -31,7 +31,7 @@ SOURCE_NAME = "favicon-source.png"
 DEFAULT_SOURCE_NAME = "favicon.png"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parent.parent
 SOURCE = REPO_ROOT / "docs" / "assets" / "images" / SOURCE_NAME
 if not SOURCE.exists():
     SOURCE = REPO_ROOT / "docs" / "assets" / "images" / DEFAULT_SOURCE_NAME

@@ -1,4 +1,4 @@
-"""Tests for scripts/build_favicons.py.
+"""Tests for src/scripts/build_favicons.py.
 
 Verifies that the favicon generator produces the expected file set with
 correct dimensions and valid PNG/ICO formats.
@@ -18,7 +18,7 @@ from PIL import Image
 # before the build runs, so the real docs/assets/images/favicon.png is not
 # touched by tests.
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = REPO_ROOT / "scripts" / "build_favicons.py"
+SCRIPT = REPO_ROOT / "src" / "scripts" / "build_favicons.py"
 FIXTURE_SOURCE = REPO_ROOT / "tests" / "fixtures" / "favicon-source.png"
 
 

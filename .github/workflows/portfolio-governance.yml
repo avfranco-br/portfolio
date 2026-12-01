@@ -34,4 +34,4 @@ jobs:
           MKDOCS_STRICT: true
 
       - name: Terminology & Governance Reporting
-        run: python scripts/validate_governance.py
+        run: python src/scripts/validate_governance.py

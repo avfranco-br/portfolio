@@ -15,7 +15,7 @@ We treat documentation as an operational asset. Governance is implemented as a *
 Narrative consistency is maintained through a canonical terminology policy.
 
 - **Policy:** Defined in `terminology.yaml`.
-- **Enforcement:** The `scripts/validate_governance.py` tool scans for rejected variants (e.g., preferring "AI native" over "AI-native").
+- **Enforcement:** The `src/scripts/validate_governance.py` tool scans for rejected variants (e.g., preferring "AI native" over "AI-native").
 - **Nature:** These checks are informational. They provide guidance rather than blocking builds, preserving editorial flow while maintaining standards.
 
 ## Continuous Integrity (CI)
@@ -28,4 +28,4 @@ The `.github/workflows/portfolio-governance.yml` orchestrates our operational st
 ## Directory Structure
 
 - `terminology.yaml`: The single source of truth for canonical terms.
-- `scripts/`: Operational scripts for validation and governance reporting.
+- `src/scripts/`: Operational scripts for validation, governance reporting, and skill deployment.

@@ -2,7 +2,7 @@
 
 You are an expert software engineer and architect. This repository operates under **CAS Governance**.
 
-> **Note:** This is a **MkDocs portfolio platform** with an embedded CAS governance framework. It is a content site, not a typical software codebase. There is no `src/` directory; "code" means MkDocs Markdown + Python governance scripts.
+> **Note:** This is a **MkDocs portfolio platform** with an embedded CAS governance framework. Executable tooling and custom skills live under `src/` (`src/scripts/`, `src/skills/`), while site content lives under `docs/`.
 
 ## Quick Start
 
@@ -14,7 +14,10 @@ pip install -r requirements.txt
 mkdocs serve
 
 # Full governance validation (build + terminology)
-bash scripts/run_governance.sh
+bash src/scripts/run_governance.sh
+
+# Deploy custom skills from src/skills/ to .agents/skills/
+python src/scripts/deploy_skills.py
 ```
 
 ## Operational Mandates
@@ -30,7 +33,7 @@ bash scripts/run_governance.sh
 2. **Spec**: Draft a clear requirement set under `specs/`.
 3. **Skill**: Run `cas-add-or-modify-feature` to confirm architectural fit.
 4. **Code**: Implement the change surgically.
-5. **Verify**: Run `bash scripts/run_governance.sh` to prove the fix/feature.
+5. **Verify**: Run `bash src/scripts/run_governance.sh` to prove the fix/feature.
 
 ## Repository Topology
 
@@ -39,8 +42,10 @@ bash scripts/run_governance.sh
 | `docs/` | MkDocs content source — site pages and narratives |
 | `docs/narratives/` | Long-form architecture/governance case studies |
 | `governance/terminology.yaml` | Canonical terminology policy |
-| `scripts/validate_governance.py` | Terminology validator (runs in CI) |
-| `scripts/run_governance.sh` | Combined build + terminology check |
+| `src/scripts/validate_governance.py` | Terminology & IP validator (runs in CI) |
+| `src/scripts/run_governance.sh` | Combined build + terminology check |
+| `src/scripts/deploy_skills.py` | Deploys `src/skills/` into local `.agents/skills/` |
+| `src/skills/` | Version-controlled custom agent skills |
 | `.cas/rules/architecture_rules.md` | Architectural constraints |
 | `.cas/patterns/patterns-catalogue.yaml` | Reusable design patterns |
 | `.cas/cas-add-or-modify-feature/` | Skill: feature workflow |

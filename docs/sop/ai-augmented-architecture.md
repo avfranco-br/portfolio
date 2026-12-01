@@ -88,7 +88,7 @@ flowchart TD
 
 1. **The Prevent Loop (Pre-Commit & PR Gates):**
    - Intercepts structural or narrative changes during code commits or pull requests.
-   - Executes deterministic linters (`scripts/validate_governance.py`) to enforce canonical terminology, frontmatter metadata, and navigation integrity.
+   - Executes deterministic linters (`src/scripts/validate_governance.py`) to enforce canonical terminology, frontmatter metadata, and navigation integrity.
    - Verifies that structural changes are accompanied by an approved specification (`specs/`) per Specification-Driven Development (SDD) rules.
 
 2. **The Correct Loop (Actionable Feedback & Auto-Correction):**

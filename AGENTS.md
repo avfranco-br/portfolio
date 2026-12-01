@@ -2,7 +2,7 @@
 
 This repository uses the **Continuous Architecture System (CAS)** to ensure architectural integrity and operational discipline. All coding agents (AI) and human contributors must adhere to the following rules.
 
-> **Scope:** This is a MkDocs portfolio platform. "Code" means MkDocs Markdown content, Python governance scripts, and CI workflows. There is no `src/` directory.
+> **Scope:** This is a MkDocs portfolio platform. "Code" means MkDocs Markdown content, Python/shell governance tooling under `src/scripts/`, custom agent skills under `src/skills/`, and CI workflows.
 
 ## Core Mandates
 
@@ -20,7 +20,7 @@ The SDD rule applies when the change is **structural**, not purely cosmetic. Spe
 | `docs/*.md` content only (prose) | No |
 | `docs/*.md` + `mkdocs.yml` (nav) | **Yes** — structural |
 | New page under `docs/narratives/` | **Yes** |
-| `scripts/*.py` change | **Yes** |
+| `src/**` (`src/scripts/*`, `src/skills/*`) change | **Yes** |
 | `.github/workflows/*.yml` change | **Yes** |
 | `governance/terminology.yaml` change | **Yes** |
 | `.cas/**` change | **Yes** |
@@ -35,7 +35,7 @@ The CI workflow `.github/workflows/cas-validate-sdd.yml` enforces this on every 
 2. **Specify**: Define the "What" and "Why" in a specification file under `specs/`.
 3. **Align**: Invoke the relevant CAS Skill (`cas-add-or-modify-feature` or `cas-refactor-module`) to validate the design against rules.
 4. **Implement**: Execute the change based on the validated design.
-5. **Validate**: Run `bash scripts/run_governance.sh` locally, then push and verify CI passes.
+5. **Validate**: Run `bash src/scripts/run_governance.sh` locally, then push and verify CI passes.
 
 ## CAS Skill Registry
 
@@ -49,9 +49,9 @@ Both skills produce a structured YAML output block with `decision`, `architectur
 The repository includes a lightweight automation layer to ensure structural and content integrity:
 
 1. **Build Integrity**: All changes are validated using `mkdocs build --strict` to prevent broken navigation or missing targets.
-2. **Terminology Consistency**: A terminology policy (`governance/terminance/terminology.yaml`) defines canonical terms. The `scripts/validate_governance.py` script checks for rejected variants to maintain narrative consistency.
+2. **Terminology Consistency**: A terminology policy (`governance/terminology.yaml`) defines canonical terms. The `src/scripts/validate_governance.py` script checks for rejected variants to maintain narrative consistency.
 3. **CI Orchestration**: Three GitHub Actions workflows:
-   - `portfolio-governance.yml` — runs on every PR and push to `main`. Executes `mkdocs build --strict` and `scripts/validate_governance.py`.
+   - `portfolio-governance.yml` — runs on every PR and push to `main`. Executes `mkdocs build --strict` and `src/scripts/validate_governance.py`.
    - `cas-validate-sdd.yml` — runs on every PR. Verifies structural changes are accompanied by a specification.
    - `deploy.yml` — runs on push to `main`. Builds the site and deploys to GitHub Pages.
 
@@ -62,16 +62,19 @@ The repository includes a lightweight automation layer to ensure structural and 
 mkdocs serve
 
 # Full governance check (build + terminology)
-bash scripts/run_governance.sh
+bash src/scripts/run_governance.sh
 
 # Terminology only
-python scripts/validate_governance.py
+python src/scripts/validate_governance.py
+
+# Deploy custom skills from src/skills/ to .agents/skills/
+python src/scripts/deploy_skills.py
 
 # Test suite (pytest)
 pytest tests/
 ```
 
-The terminology validator produces **guidance-level warnings** by default (does not fail the build); `mkdocs build --strict` will fail on broken links or nav errors. The pytest suite under `tests/` covers `scripts/validate_governance.py` and must pass before any change to the validator.
+The terminology validator produces **guidance-level warnings** by default (does not fail the build); `mkdocs build --strict` will fail on broken links or nav errors. The pytest suite under `tests/` covers `src/scripts/` and must pass before any change to the tooling.
 
 ## Architectural Constraints
 

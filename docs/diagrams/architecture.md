@@ -19,8 +19,8 @@ flowchart TB
     subgraph L2["Layer 2 — Governance"]
         direction TB
         G1["governance/terminology.yaml<br/>canonical terms + rejected variants"]
-        G2["scripts/validate_governance.py<br/>terminology validator"]
-        G3["scripts/run_governance.sh<br/>combined runner"]
+        G2["src/scripts/validate_governance.py<br/>terminology & IP validator"]
+        G3["src/scripts/run_governance.sh<br/>combined runner"]
         G4[".cas/rules/architecture_rules.md"]
         G5[".cas/patterns/patterns-catalogue.yaml"]
         G6[".cas/cas-add-or-modify-feature/<br/>.cas/cas-refactor-module/<br/>skill specifications"]
@@ -72,8 +72,8 @@ flowchart TB
 | A4 | `docs/diagrams/*.md` (this file) |
 | A5 | `site/` (generated) |
 | G1 | `governance/terminology.yaml` |
-| G2 | `scripts/validate_governance.py` |
-| G3 | `scripts/run_governance.sh` |
+| G2 | `src/scripts/validate_governance.py` |
+| G3 | `src/scripts/run_governance.sh` |
 | G4 | `.cas/rules/architecture_rules.md` |
 | G5 | `.cas/patterns/patterns-catalogue.yaml` |
 | G6 | `.cas/cas-add-or-modify-feature/`, `.cas/cas-refactor-module/` |
