@@ -1,0 +1,68 @@
+# Contract: Portfolio Case Study Markdown & Frontmatter Schema
+# Applies to files under docs/portfolio/<slug>.md (excluding docs/portfolio/index.md)
+
+schema_version: "1.0"
+applies_to: "docs/portfolio/*.md (excluding index.md)"
+
+frontmatter:
+  required:
+    title:
+      type: string
+      min_length: 1
+      description: "Case study headline matching the H1 heading."
+    date:
+      type: date # YYYY-MM-DD
+      description: "Case study publication/curation date used for deterministic newest-first sorting."
+    target:
+      type: string
+      const: "portfolio"
+    status:
+      type: string
+      enum: ["draft", "review", "approved"]
+      description: "Only 'approved' files are included in site builds and /portfolio/ cards."
+  conditional_origin:
+    rule: "At least one of 'source_repo' or 'source' MUST be a non-empty string."
+    source_repo:
+      type: string
+      description: "Canonical repository identifier (implies Working System or Live Demo). Must be unique across all approved items."
+    source:
+      type: string
+      description: "Conceptual or experiment origin when source_repo is absent (implies Architecture Blueprint)."
+  optional:
+    evidence_tier:
+      type: string
+      enum: ["Live Demo", "Working System", "Architecture Blueprint"]
+      description: "Optional explicit override; otherwise derived from Live Demonstration link and source_repo presence."
+    summary:
+      type: string
+      max_length: 220
+      description: "Optional concise 1-sentence card summary; derived from opening sentence of ## Challenge if omitted."
+    related_links:
+      type: array
+      items:
+        type: object
+        required: ["label", "path"]
+        properties:
+          label:
+            type: string
+            description: "Human-readable label shown in Companion Deep Dives."
+          path:
+            type: string
+            description: "Path relative to docs/ (e.g., 'narratives/cas.md' or 'tech-blog/posts/2026-08-07-preventing-generative-over-claiming-with-claim-linting.md')."
+
+markdown_body:
+  upstream_order_preserved: true
+  required_elements_for_approved:
+    - "# <H1 Title>"
+    - "> [!NOTE]\n> **Classification Level**: `PUBLIC` — Alexandre Franco Enterprise Architecture Portfolio."
+    - "## Challenge"
+    - "## My Approach"
+    - "## Results & Impact"
+    - "## Visual Assets"
+    - "### System Architecture (containing a ```mermaid fenced block)"
+    - "*© 2026 Alexandre Franco. Ideas-to-Life. All rights reserved.*"
+  optional_sections:
+    - "## Live Demonstration (containing a [Label](https://...) link)"
+  forbidden_patterns_for_approved:
+    - "[TODO" # Unresolved TODO markers are strictly blocked
+    - "Terminology variants rejected by governance/terminology.yaml"
