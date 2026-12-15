@@ -1,98 +1,74 @@
+<!-- CAS-GOVERNANCE:BEGIN -->
 # Operational Governance: AGENTS.md
 
-This repository uses the **Continuous Architecture System (CAS)** to ensure architectural integrity and operational discipline. All coding agents (AI) and human contributors must adhere to the following rules.
-
-> **Scope:** This is a MkDocs portfolio platform. "Code" means MkDocs Markdown content, Python/shell governance tooling under `src/scripts/`, custom agent skills under `src/skills/`, and CI workflows.
+> [!CAUTION]
+> ### 🚨 CRITICAL ENFORCEMENT: MANDATORY SDD/TDD & CAS SKILLS WORKFLOW 🚨
+> You MUST NOT write, modify, or refactor any production code (`src/**`) without FIRST executing:
+> 1. **Git Branch Isolation:** Confirm the active branch matches feature branch naming conventions ('<NNN-feature-name>'); NEVER write or modify production code directly on 'main' or 'master'.
+> 2. **SDD Artifact Resolution (`.cas/config.yaml`) & Zero-Hallucination Intent Triage**: Confirm or create the active Intent, Specification, and Implementation Plan (`Files that change`, `Order of work`, `Risks`, `Proof`) matching the repository's configured SDLC profile (`auto`, `speckit`, `anthropic-native`, `superpowers`, or `agent-skills`). Run `cas governance verify-intent --target-dir .` to ensure all `[A]` code evidence citations exist and no unresolved `[Q]` questions block `Status: accepted`.
+> 3. **CAS Skills Alignment & Plan Routing**: Invoke the mandatory CAS Skill (`cas-add-or-modify-feature` or `cas-refactor-module` in `.cas/` / `.agents/skills/` / `.claude/skills/`), verify all proposed changes against `.cas/patterns/patterns-catalogue.yaml` (`invariants` and `anti_patterns`), and run `cas governance route-plan --target-dir .` to determine the governance path (Path A, B, or C).
+> 4. **Proportionate Governance Routing (Path A / B / C)**:
+>    - **Path A (Governed Reuse)**: Reuses ratified patterns from `.cas/patterns/patterns-catalogue.yaml` while satisfying all `invariants` and avoiding all `anti_patterns` → unlocked for autonomous TDD build.
+>    - **Path B (Architectural Novelty)**: Introduces a net-new architectural pattern or cross-boundary dependency → draft a candidate ADR/proposal and pause for human Architect review.
+>    - **Path C (Architectural Exception)**: Intentionally deviates from a rule or invariant → requires an explicit, time-bound exception record (`exc-*.yaml`) approved by an Architect.
+> 5. **Test-Driven Development (TDD — Red-Green-Refactor)**: Write or update failing unit tests under `tests/` BEFORE modifying production code under `src/`. Never weaken or delete existing test assertions during bugfixes (`[bugfix]`).
+> 6. **Fresh-Context Verification (`.cas/agents/verifier.md`)**: Run deterministic diff verification (`cas governance verify-diff --target-dir .`) and PR review check (`cas governance review-pr --target-dir .`), and invoke the isolated read-only Verifier subagent (`verifier.md`) before completing a task or PR.
 
 ## Core Mandates
 
-1. **Specification-Driven Development (SDD)**: No feature implementation or structural change shall begin without a corresponding specification in `specs/` (or `.specify/`).
-2. **CAS Skill Enforcement**: Mandatory CAS Skills located in `.cas/` MUST be used before any code modifications.
-3. **Decision Traceability**: Every architectural decision must be documented with rationale (in the spec).
-4. **Minimal Drift**: Code changes must align strictly with the approved specification and architectural rules.
+1. **Specification-Driven Development (SDD & Two-Key Invariance)**: Every feature or structural change requires both a specification (`spec.md`) and plan (`plan.md`) resolved via `.cas/config.yaml`. Modifying code files not declared in the plan violates `PLAN-002`; adding code without updating the specification violates `SPEC-002`.
+2. **Pattern Invariants & Anti-Patterns**: Every design and code diff must satisfy the `invariants` and avoid the `anti_patterns` codified in `.cas/patterns/patterns-catalogue.yaml` and `.cas/rules/architecture_rules.md`.
+3. **Deterministic PreToolUse Guardrails**: Runtime hooks in `.cas/hooks/path-protection.sh` and `.cas/hooks/production-gate.sh` block unauthorized edits to protected governance/secret files, test-tampering on bugfix branches, and un-specified/unplanned production code edits.
+4. **Independent Verification & PR Gate**: Self-auditing in the same context window is insufficient; diffs must pass `.cas/agents/verifier.md` and the 3-pass `REVIEW.md` contract (`Critical: 0 | High: 0`).
 
-## SDD Triggers (Adapted for This Repo)
+## Skill & Subagent Registry
 
-The SDD rule applies when the change is **structural**, not purely cosmetic. Specifically:
+- **`cas-add-or-modify-feature`**: Mandatory before adding features, extending functionality, or introducing integrations.
+- **`cas-refactor-module`**: Mandatory before restructuring or decoupling existing modules while preserving behavior.
+- **`cas-audit-agent-rules`**: Mandatory for auditing, deduplicating, and optimizing agent rules and instruction files.
+- **`verifier` (`.cas/agents/verifier.md`)**: Read-only Fresh-Context Verifier subagent projected to `.agents/subagents/verifier.md` and `.claude/agents/verifier.md`.
 
-| Change scope | Spec required? |
-|--------------|----------------|
-| `docs/*.md` content only (prose) | No |
-| `docs/*.md` + `mkdocs.yml` (nav) | **Yes** — structural |
-| New page under `docs/narratives/` | **Yes** |
-| `src/**` (`src/scripts/*`, `src/skills/*`) change | **Yes** |
-| `.github/workflows/*.yml` change | **Yes** |
-| `governance/terminology.yaml` change | **Yes** |
-| `.cas/**` change | **Yes** |
-| `docs/assets/**`, `docs/diagrams/**` only | No (binary/auxiliary) |
-| Commit message contains `[skip-governance]` or `[bugfix]` | No (explicit exemption) |
+## Continuous Architecture Cockpit & Discovery
 
-The CI workflow `.github/workflows/cas-validate-sdd.yml` enforces this on every pull request.
-
-## Interaction Workflow
-
-1. **Research**: Map the codebase and understand the existing patterns.
-2. **Specify**: Define the "What" and "Why" in a specification file under `specs/`.
-3. **Align**: Invoke the relevant CAS Skill (`cas-add-or-modify-feature` or `cas-refactor-module`) to validate the design against rules.
-4. **Implement**: Execute the change based on the validated design.
-5. **Validate**: Run `bash src/scripts/run_governance.sh` locally, then push and verify CI passes.
-
-## CAS Skill Registry
-
-- **`cas-add-or-modify-feature`**: Use for any new feature, narrative page, or change to existing behaviour.
-- **`cas-refactor-module`**: Use for restructuring code without changing behaviour (e.g., splitting a long narrative, reorganising scripts).
-
-Both skills produce a structured YAML output block with `decision`, `architecture_decision`, `architectural_impact`, and `validation_notes` sections.
-
-## Continuous Governance Validation
-
-The repository includes a lightweight automation layer to ensure structural and content integrity:
-
-1. **Build Integrity**: All changes are validated using `mkdocs build --strict` to prevent broken navigation or missing targets.
-2. **Terminology Consistency**: A terminology policy (`governance/terminology.yaml`) defines canonical terms. The `src/scripts/validate_governance.py` script checks for rejected variants to maintain narrative consistency.
-3. **CI Orchestration**: Three GitHub Actions workflows:
-   - `portfolio-governance.yml` — runs on every PR and push to `main`. Executes `mkdocs build --strict` and `src/scripts/validate_governance.py`.
-   - `cas-validate-sdd.yml` — runs on every PR. Verifies structural changes are accompanied by a specification.
-   - `deploy.yml` — runs on push to `main`. Builds the site and deploys to GitHub Pages.
-
-## Local Validation
+Launch the local architecture cockpit or query architectural state:
 
 ```bash
-# Quick: serve site locally
-mkdocs serve
+# 1. Launch interactive Web Architecture Cockpit (offline 5+1 workspace SPA)
+cas ui [--port 8080] [--open]
 
-# Full governance check (build + terminology)
-bash src/scripts/run_governance.sh
+# 2. Launch real-time Terminal Architecture Cockpit (HUD)
+cas dashboard
+cas governance watch
 
-# Terminology only
-python src/scripts/validate_governance.py
-
-# Deploy custom skills from src/skills/ to .agents/skills/
-python src/scripts/deploy_skills.py
-
-# Test suite (pytest)
-pytest tests/
+# 3. Query architectural state and decisions
+cas explain control-loops
+cas explain adrs --all
+cas explain flows
+cas explain layers
 ```
 
-The terminology validator produces **guidance-level warnings** by default (does not fail the build); `mkdocs build --strict` will fail on broken links or nav errors. The pytest suite under `tests/` covers `src/scripts/` and must pass before any change to the tooling.
+## Verification
 
-## Architectural Constraints
+Run the following deterministic commands to verify compliance before completing any task or PR:
 
-See `.cas/rules/architecture_rules.md` for the canonical rules:
+*(Note: 'cas' is the installed CLI in onboarded projects. If developing directly inside the CAS runner repository itself, invoke via 'uv run cas'.)*
 
-- Module boundaries (single responsibility, explicit interfaces, no cross-layer imports).
-- Dependency management (core logic must not depend on external providers without abstractions).
-- Determinism (core orchestration must remain deterministic).
-- Contracts (outputs conform to explicit schemas).
-- Pattern reuse (existing patterns before new structures).
-- Traceability (every change includes rationale).
+```bash
+# 1. Run unit and regression test suite
+pytest
 
-See `.cas/patterns/patterns-catalogue.yaml` for reusable patterns (e.g., `build-time-governance`, `deterministic-core-selective-augmentation`, `contract-first-architecture`).
+# 2. Run deterministic architecture & anti-pattern linter (ARCH-LINT-001..004)
+cas governance lint --target-dir .
 
-## Security
+# 3. Run 3-pass diff/PR verification against active SDD profile and REVIEW.md
+cas governance verify-diff --target-dir .
+cas governance review-pr --target-dir .
+cas governance watch
 
-Never log or commit secrets, API keys, or sensitive credentials. This is a public portfolio site; assume everything committed will be deployed.
+# 4. Run deterministic agent skill evaluations
+cas skills eval
+```
 
 ---
-
-*This file is a governance contract. Do not modify without an approved architectural decision recorded in `specs/`.*
+*This file is a governed CAS contract. Do not weaken or remove managed governance rules without an approved architectural decision.*
+<!-- CAS-GOVERNANCE:END -->

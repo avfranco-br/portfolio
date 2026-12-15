@@ -1,13 +1,13 @@
-name: CAS SDD Validation
+name: CAS SDD & TDD Validation
 
 on:
   pull_request:
     branches: [ main, master ]
     paths:
-      - 'docs/**'
-      - 'mkdocs.yml'
       - 'src/**'
-      - 'governance/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - 'pyproject.toml'
       - '.cas/**'
 
 jobs:
@@ -19,49 +19,32 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate Specification Presence
-        run: |
-          echo "[CAS][INFO] Validating Specification-Driven Development (SDD) compliance..."
+      - name: Set up CAS CLI
+        uses: ideas-to-life/setup-cas@main
 
-          # Check for exemptions in commit messages
+      - name: Check Commit Exemption
+        id: check-exempt
+        run: |
           EXEMPT=$(git log --format=%B -n 1 ${{ github.event.pull_request.head.sha }} | grep -E "\[skip-governance\]|\[bugfix\]" || true)
           if [ -n "$EXEMPT" ]; then
             echo "[CAS][SKIP] Exemption found in commit message: $EXEMPT"
-            exit 0
+            echo "exempt=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exempt=false" >> "$GITHUB_OUTPUT"
           fi
 
-          # Get list of changed files
-          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...${{ github.event.pull_request.head.sha }})
+      - name: Validate SDD & TDD Compliance Across Configured SDLC Profile
+        if: steps.check-exempt.outputs.exempt != 'true'
+        run: cas governance verify-diff --target-dir .
 
-          HAS_STRUCTURAL_CHANGES=false
-          HAS_SPEC_CHANGES=false
+      - name: "Validate Architectural Guardrails (Anti-Pattern Linter - ARCH-LINT-001, ARCH-LINT-002, ARCH-LINT-003: provider-agnostic-llm-client)"
+        if: steps.check-exempt.outputs.exempt != 'true'
+        run: cas governance lint --target-dir .
 
-          # Auxiliary paths that do not require a spec
-          AUXILIARY_PATTERN='^(docs/assets/|docs/diagrams/)'
+      - name: Verify Statistical Control Bands
+        if: steps.check-exempt.outputs.exempt != 'true'
+        run: cas governance check-bands --target-dir .
 
-          for file in $CHANGED_FILES; do
-            # Skip auxiliary paths (binary assets, Mermaid sources, etc.)
-            if [[ $file =~ $AUXILIARY_PATTERN ]]; then
-              continue
-            fi
-
-            # Structural paths require a spec
-            if [[ $file == docs/* ]] || [[ $file == mkdocs.yml ]] || \
-               [[ $file == src/* ]] || [[ $file == governance/* ]] || \
-               [[ $file == .cas/* ]]; then
-              HAS_STRUCTURAL_CHANGES=true
-            fi
-
-            if [[ $file == specs/* ]] || [[ $file == .specify/* ]]; then
-              HAS_SPEC_CHANGES=true
-            fi
-          done
-
-          if [ "$HAS_STRUCTURAL_CHANGES" = true ] && [ "$HAS_SPEC_CHANGES" = false ]; then
-            echo "[CAS][ERROR] Structural changes detected without a corresponding specification in 'specs/' or '.specify/'."
-            echo "[CAS][HINT] Create a specification under 'specs/<feature-name>/spec.md' before structural changes."
-            echo "[CAS][HINT] Use '[bugfix]' or '[skip-governance]' in the commit message to bypass for trivial fixes."
-            exit 1
-          fi
-
-          echo "[CAS][SUCCESS] SDD validation passed."
+      - name: Evaluate Agent Skills
+        if: steps.check-exempt.outputs.exempt != 'true'
+        run: cas skills eval

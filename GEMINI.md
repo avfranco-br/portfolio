@@ -1,50 +1,74 @@
-# Agent Context: GEMINI.md
+<!-- CAS-GOVERNANCE:BEGIN -->
+# Operational Governance: GEMINI.md
 
-You are an interactive CLI agent specialising in software engineering. This repository enforces **CAS Governance**.
+> [!CAUTION]
+> ### 🚨 CRITICAL ENFORCEMENT: MANDATORY SDD/TDD & CAS SKILLS WORKFLOW 🚨
+> You MUST NOT write, modify, or refactor any production code (`src/**`) without FIRST executing:
+> 1. **Git Branch Isolation:** Confirm the active branch matches feature branch naming conventions ('<NNN-feature-name>'); NEVER write or modify production code directly on 'main' or 'master'.
+> 2. **SDD Artifact Resolution (`.cas/config.yaml`) & Zero-Hallucination Intent Triage**: Confirm or create the active Intent, Specification, and Implementation Plan (`Files that change`, `Order of work`, `Risks`, `Proof`) matching the repository's configured SDLC profile (`auto`, `speckit`, `anthropic-native`, `superpowers`, or `agent-skills`). Run `cas governance verify-intent --target-dir .` to ensure all `[A]` code evidence citations exist and no unresolved `[Q]` questions block `Status: accepted`.
+> 3. **CAS Skills Alignment & Plan Routing**: Invoke the mandatory CAS Skill (`cas-add-or-modify-feature` or `cas-refactor-module` in `.cas/` / `.agents/skills/`), verify all proposed changes against `.cas/patterns/patterns-catalogue.yaml` (`invariants` and `anti_patterns`), and run `cas governance route-plan --target-dir .` to determine the governance path (Path A, B, or C).
+> 4. **Proportionate Governance Routing (Path A / B / C)**:
+>    - **Path A (Governed Reuse)**: Reuses ratified patterns from `.cas/patterns/patterns-catalogue.yaml` while satisfying all `invariants` and avoiding all `anti_patterns` → unlocked for autonomous TDD build.
+>    - **Path B (Architectural Novelty)**: Introduces a net-new architectural pattern or cross-boundary dependency → draft a candidate ADR/proposal and pause for human Architect review.
+>    - **Path C (Architectural Exception)**: Intentionally deviates from a rule or invariant → requires an explicit, time-bound exception record (`exc-*.yaml`) approved by an Architect.
+> 5. **Test-Driven Development (TDD — Red-Green-Refactor)**: Write or update failing unit tests under `tests/` BEFORE modifying production code under `src/`. Never weaken or delete existing test assertions during bugfixes (`[bugfix]`).
+> 6. **Fresh-Context Verification (`.cas/agents/verifier.md`)**: Run deterministic diff verification (`cas governance verify-diff --target-dir .`) and PR review check (`cas governance review-pr --target-dir .`), and invoke the isolated read-only Verifier subagent (`.agents/subagents/verifier.md`) before completing a task or PR.
 
-> **Speckit integration:** This project uses **Speckit 0.8.3** (per `.specify/init-options.json` and `.specify/integration.json`). The configured AI is Gemini. Use Speckit templates in `.specify/templates/` when bootstrapping a new feature.
+## Core Mandates
 
-## Mandatory Instructions
+1. **Specification-Driven Development (SDD & Two-Key Invariance)**: Every feature or structural change requires both a specification (`spec.md`) and plan (`plan.md`) resolved via `.cas/config.yaml`. Modifying code files not declared in the plan violates `PLAN-002`; adding code without updating the specification violates `SPEC-002`.
+2. **Pattern Invariants & Anti-Patterns**: Every design and code diff must satisfy the `invariants` and avoid the `anti_patterns` codified in `.cas/patterns/patterns-catalogue.yaml` and `.cas/rules/architecture_rules.md`.
+3. **Deterministic PreToolUse Guardrails**: Runtime hooks in `.cas/hooks/path-protection.sh` and `.cas/hooks/production-gate.sh` block unauthorized edits to protected governance/secret files, test-tampering on bugfix branches, and un-specified/unplanned production code edits.
+4. **Independent Verification & PR Gate**: Self-auditing in the same context window is insufficient; diffs must pass `.agents/subagents/verifier.md` and the 3-pass `REVIEW.md` contract (`Critical: 0 | High: 0`).
 
-1. **Always read `AGENTS.md` first** — it is the primary governance contract for every agent (Claude, Gemini, human).
-2. **Use CAS Skills**: Before modifying any code, you MUST activate the appropriate skill in `.cas/` (`cas-add-or-modify-feature` or `cas-refactor-module`).
-3. **Specification-First**: If a user asks for a feature, your first step is to create or update a spec in `specs/`. See `AGENTS.md` § "SDD Triggers" for what counts as a structural change.
-4. **Surgical Edits**: Prefer precise code replacements over overwriting entire files.
-5. **Validate Behavior**: Never assume a change is correct. Always run `bash src/scripts/run_governance.sh` before committing.
+## Skill & Subagent Registry
 
-## Repo at a Glance
+- **`cas-add-or-modify-feature`**: Mandatory before adding features, extending functionality, or introducing integrations.
+- **`cas-refactor-module`**: Mandatory before restructuring or decoupling existing modules while preserving behavior.
+- **`cas-audit-agent-rules`**: Mandatory for auditing, deduplicating, and optimizing agent rules and instruction files.
+- **`verifier` (`.agents/subagents/verifier.md` / `.cas/agents/verifier.md`)**: Read-only Fresh-Context Verifier subagent for unbiased diff auditing.
 
-- **Type:** MkDocs portfolio platform ("code" is Markdown + Python/shell tooling in `src/scripts/` + custom skills in `src/skills/`).
-- **Validation:** `mkdocs build --strict` (build) + `src/scripts/validate_governance.py` (terminology).
-- **CI/CD:** Three workflows — `portfolio-governance`, `cas-validate-sdd`, `deploy`.
-- **Site URL:** https://avfranco-br.github.io/portfolio/
+## Continuous Architecture Cockpit & Discovery
 
-## Topic Management
-
-Use the `update_topic` tool (when available) to keep the user informed of your strategic intent and progress across multi-turn tasks.
-
-## Code Conventions
-
-- British English in all prose.
-- Hyphen-free canonical terms (e.g., `AI native`, `governance aware`, `coding agent`, `multi agent`).
-- Full canonical list: `governance/terminology.yaml`.
-- Mermaid diagrams are supported in Markdown (configured in `mkdocs.yml`).
-
-## Local Commands
+Launch the local architecture cockpit or query architectural state:
 
 ```bash
-pip install -r requirements.txt
-pip install -r requirements-dev.txt   # one-off: adds pytest
-mkdocs serve                            # local preview
-bash src/scripts/run_governance.sh          # full validation
-python src/scripts/validate_governance.py   # terminology only
-python src/scripts/deploy_skills.py         # deploy src/skills/ -> .agents/skills/
-pytest tests/                               # tooling test suite
+# 1. Launch interactive Web Architecture Cockpit (offline 5+1 workspace SPA)
+cas ui [--port 8080] [--open]
+
+# 2. Launch real-time Terminal Architecture Cockpit (HUD)
+cas dashboard
+cas governance watch
+
+# 3. Query architectural state and decisions
+cas explain control-loops
+cas explain adrs --all
+cas explain flows
+cas explain layers
 ```
 
-## Further Reading
+## Verification
 
-- `CLAUDE.md` — Claude-specific quick reference.
-- `AGENTS.md` — full governance contract (authoritative).
-- `ARCHITECTURE.md` — layered system architecture.
-- `.specify/templates/` — Speckit templates for new specs/plans/tasks.
+Run the following deterministic commands to verify compliance before completing any task or PR:
+
+*(Note: 'cas' is the installed CLI in onboarded projects. If developing directly inside the CAS runner repository itself, invoke via 'uv run cas'.)*
+
+```bash
+# 1. Run unit and regression test suite
+pytest
+
+# 2. Run deterministic architecture & anti-pattern linter (ARCH-LINT-001..004)
+cas governance lint --target-dir .
+
+# 3. Run 3-pass diff/PR verification against active SDD profile and REVIEW.md
+cas governance verify-diff --target-dir .
+cas governance review-pr --target-dir .
+cas governance watch
+
+# 4. Run deterministic agent skill evaluations
+cas skills eval
+```
+
+---
+*This file is a governed CAS contract. Do not weaken or remove managed governance rules without an approved architectural decision.*
+<!-- CAS-GOVERNANCE:END -->
