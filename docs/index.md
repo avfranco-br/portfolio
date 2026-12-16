@@ -18,7 +18,7 @@ I'm Alexandre Franco, an Enterprise Architect with four decades of experience ac
 
 This site is my career portfolio: selected engagements, architecture philosophy, and the thinking behind the work I lead. I publish ongoing experiments and patterns at [Ideas to Life](https://ideas-to-life.ai).
 
-<h2 id="selected-work">Selected Work</h2>
+<h2 id="portfolio">Portfolio</h2>
 
 <div class="grid cards" markdown>
 
@@ -38,23 +38,25 @@ This site is my career portfolio: selected engagements, architecture philosophy,
 
     [:octicons-arrow-right-24: Read engagement](narratives/bbc-studios-digital-evolution.md)
 
--   :material-brain: **EA4ALL AI Native Enterprise Architecture**
-
-    ---
-
-    AI native architectural principles and collaborative intelligence for enterprise systems.
-
-    [:octicons-arrow-right-24: Read engagement](narratives/ea4all.md)
-
 -   :material-shield-sync: **Continuous Architecture System (CAS)**
 
     ---
 
-    Deterministic governance, Architecture-as-Code, and specification-driven agent collaboration.
+    Live Demo · Giving architecture decisions a traceable path from code evidence to governed ADRs and patterns.
 
-    [:octicons-arrow-right-24: Read engagement](narratives/cas.md)
+    [:octicons-arrow-right-24: Read case study](portfolio/2026-12-15-continuous-architecture-governance-platform.md)
+
+-   :material-file-check-outline: **Editorial Reasoning Publishing Workflow**
+
+    ---
+
+    Live Demo · Separating inspectable editorial judgement from channel writing with deterministic quality gates.
+
+    [:octicons-arrow-right-24: Read case study](portfolio/2026-12-15-explicit-editorial-reasoning-publishing-workflow.md)
 
 </div>
+
+[:octicons-arrow-right-24: Explore Full Portfolio](portfolio/index.md)
 
 ### Core Capability Themes
 

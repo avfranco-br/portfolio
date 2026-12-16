@@ -101,11 +101,12 @@ extra_javascript:
 
 extra_css:
   - css/mermaid.css
+  - css/portfolio.css
 
 nav:
   - Home: index.md
   - About: about.md
-  - Selected Work: selected-work.md
+  - Portfolio: portfolio/index.md
   - Architecture & Governance:
       - Overview & Philosophy: architecture-philosophy.md
       - Enterprise Transformation:

@@ -1,7 +1,7 @@
 {
   "ai": "agy",
   "ai_skills": true,
-  "branch_numbering": "sequential",
+  "feature_numbering": "sequential",
   "context_file": "GEMINI.md",
   "here": true,
   "integration": "agy",

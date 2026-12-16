@@ -1,0 +1,171 @@
+{
+  "project": "ideas-to-life-cas",
+  "branch": "007-portfolio-section",
+  "feature_dir": "specs/007-portfolio-section",
+  "sdlc_profile": "speckit",
+  "stage": 6,
+  "stage_name": "Stage 6: 3-Pass Diff Verification",
+  "start_time": 1797378207.885925,
+  "updated_at": 1797409254.7228,
+  "gates": {
+    "lint": {
+      "name": "lint",
+      "status": "PASSED",
+      "details": "0 violations",
+      "timestamp": 1797409254.678101
+    },
+    "route_plan": {
+      "name": "route_plan",
+      "status": "PATH_A_(GOVERNED_REUSE)",
+      "details": "Path A (Governed Reuse) (APPROVED)",
+      "timestamp": 1797379111.128124
+    },
+    "intent": {
+      "name": "intent",
+      "status": "PASSED",
+      "details": "0 [A] verified, 0 [Q] open",
+      "timestamp": 1797379529.951773
+    },
+    "verify_diff": {
+      "name": "verify_diff",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0",
+      "timestamp": 1797409252.1661701
+    },
+    "review_pr": {
+      "name": "review_pr",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0",
+      "timestamp": 1797409254.722035
+    }
+  },
+  "checklist": {
+    "spec_md": true,
+    "plan_md": true,
+    "tasks_md": true,
+    "tests": true,
+    "src": true
+  },
+  "events": [
+    {
+      "timestamp": 1797379538.316662,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379538.368726,
+      "gate": "review_pr",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    },
+    {
+      "timestamp": 1797379586.029425,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379587.3726678,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379587.380654,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379587.864406,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379671.480428,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379674.0262132,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379674.068919,
+      "gate": "verify_diff",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    },
+    {
+      "timestamp": 1797379676.5421922,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797379676.585448,
+      "gate": "review_pr",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    },
+    {
+      "timestamp": 1797380105.670936,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797380107.069959,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797380107.090816,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797380107.667449,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797409249.371629,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797409252.1172748,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797409252.1661701,
+      "gate": "verify_diff",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    },
+    {
+      "timestamp": 1797409254.678101,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797409254.722035,
+      "gate": "review_pr",
+      "status": "PASSED",
+      "details": "Critical: 0 | High: 0 | Medium: 0 | Low: 0"
+    }
+  ]
+}
