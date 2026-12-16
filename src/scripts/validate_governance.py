@@ -3,6 +3,13 @@ import re
 import yaml
 import sys
 import argparse
+from pathlib import Path
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from portfolio_items import validate_portfolio_items
 
 def validate_terminology(policy_path, docs_dir):
     with open(policy_path, 'r') as f:
@@ -209,8 +216,22 @@ def main():
     else:
         print("All documentation pages meet IP classification and copyright footer standards.")
 
+    print("\n--- Portfolio Governance: Portfolio Case Studies Gate ---")
+    portfolio_findings = validate_portfolio_items(docs_dir, policy_path)
+    blocking_portfolio = [pf for pf in portfolio_findings if pf.blocking]
+    if portfolio_findings:
+        print(f"Found {len(portfolio_findings)} portfolio governance issues:")
+        for pf in portfolio_findings:
+            level = "BLOCKING" if pf.blocking else "WARNING"
+            print(f"  [{level} {pf.code}] {pf.file}: {pf.message}")
+    else:
+        print("All approved portfolio case studies meet completeness, IP, and uniqueness gates.")
+
     print("\n--- Portfolio Governance: Structural Integrity ---")
     print("Note: Navigation and link integrity are handled by 'mkdocs build --strict'.")
+
+    if blocking_portfolio:
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

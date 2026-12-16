@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Portfolio Section: Executive Proof Summary, Maturity Badges & Closing CTA
+   ========================================================================== */
+
+.portfolio-proof-strip {
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-left: 4px solid var(--md-accent-fg-color);
+  border-radius: 4px;
+  background-color: var(--md-code-bg-color);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0 1.75rem 0;
+}
+
+.portfolio-proof-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.portfolio-proof-origin {
+  color: var(--md-default-fg-color--light);
+}
+
+.portfolio-proof-actions,
+.portfolio-proof-strip > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin: 0;
+}
+
+.portfolio-tier-badge,
+.portfolio-card-tier {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  line-height: 1.35;
+}
+
+.portfolio-card-tier {
+  margin-bottom: 0.5rem;
+}
+
+.portfolio-tier-badge--live-demo {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+  background-color: transparent;
+}
+
+.portfolio-tier-badge--working-system {
+  border-color: var(--md-default-fg-color--light);
+  color: var(--md-default-fg-color);
+  background-color: transparent;
+}
+
+.portfolio-tier-badge--blueprint {
+  border-color: var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color--light);
+  background-color: transparent;
+}
+
+.portfolio-cta {
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  background-color: var(--md-code-bg-color);
+  padding: 1rem 1.25rem;
+  margin: 2rem 0 1.5rem 0;
+}
+
+.portfolio-cta p {
+  margin: 0 0 0.75rem 0;
+}
+
+.portfolio-cta-actions,
+.portfolio-cta > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0;
+}

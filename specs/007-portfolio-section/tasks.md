@@ -22,7 +22,7 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 - Python modules: `src/scripts/`
 - Tests: `tests/`
 - Documentation & styling: `docs/`, `mkdocs.yml`, `llms.txt`
-- Curation skills: `.agents/skills/`
+- Curation skills: `src/skills/` (deployed to `.agents/skills/`)
 
 ---
 
@@ -30,8 +30,8 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 **Purpose**: Confirm clean test baseline and prepare shared portfolio styling and directory layout.
 
-- [ ] T001 Invoke `cas-add-or-modify-feature`, run `cas governance route-plan --target-dir .`, verify existing test suite baseline passes via `.venv/bin/pytest tests/`, and create portfolio directory `docs/portfolio/`
-- [ ] T002 [P] Create Material-variable stylesheet for Executive Proof Summary, maturity tier badges, and closing advisory CTA in `docs/css/portfolio.css`
+- [X] T001 Invoke `cas-add-or-modify-feature`, run `cas governance route-plan --target-dir .`, verify existing test suite baseline passes via `.venv/bin/pytest tests/`, and create portfolio directory `docs/portfolio/`
+- [X] T002 [P] Create Material-variable stylesheet for Executive Proof Summary, maturity tier badges, and closing advisory CTA in `docs/css/portfolio.css`
 
 ---
 
@@ -41,9 +41,9 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T003 Write failing unit tests for `PortfolioItem`, `CompanionLink`, `EvidenceTier` derivation, `Live Demonstration` link extraction, fallback `summary` extraction, and deterministic band sorting in `tests/test_portfolio_items.py`
-- [ ] T004 Implement frozen dataclasses (`CompanionLink`, `PortfolioItem`, `PortfolioValidationFinding`), `is_approved_portfolio_item`, and `parse_portfolio_item` in `src/scripts/portfolio_items.py`
-- [ ] T005 Implement `load_approved_portfolio_items` and deterministic band sorting (`Live Demo` pinned → `Working System` newest-first → `Architecture Blueprint` newest-first, tie-broken by `slug`) in `src/scripts/portfolio_items.py` and verify Phase 2 tests pass
+- [X] T003 Write failing unit tests for `PortfolioItem`, `CompanionLink`, `EvidenceTier` derivation, `Live Demonstration` link extraction, fallback `summary` extraction, and deterministic band sorting in `tests/test_portfolio_items.py`
+- [X] T004 Implement frozen dataclasses (`CompanionLink`, `PortfolioItem`, `PortfolioValidationFinding`), `is_approved_portfolio_item`, and `parse_portfolio_item` in `src/scripts/portfolio_items.py`
+- [X] T005 Implement `load_approved_portfolio_items` and deterministic band sorting (`Live Demo` pinned → `Working System` newest-first → `Architecture Blueprint` newest-first, tie-broken by `slug`) in `src/scripts/portfolio_items.py` and verify Phase 2 tests pass
 
 **Checkpoint**: Foundation ready — user story implementation can now proceed in priority order or parallel across independent stories.
 
@@ -59,15 +59,15 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T006 [P] [US1] Write failing unit tests for `render_portfolio_index_sections` and `project_portfolio_index` (two bands, Live Demo pinning, newest-first ordering, empty-band omission, card links) in `tests/test_portfolio_items.py`
-- [ ] T007 [P] [US1] Write failing hook tests for `on_files` (excluding non-approved `portfolio/*.md`, marking approved items `NOT_IN_NAV`) and `on_page_markdown` (`portfolio/index.md` marker projection) in `tests/test_mkdocs_hooks_portfolio.py`
+- [X] T006 [P] [US1] Write failing unit tests for `render_portfolio_index_sections` and `project_portfolio_index` (two bands, Live Demo pinning, newest-first ordering, empty-band omission, card links) in `tests/test_portfolio_items.py`
+- [X] T007 [P] [US1] Write failing hook tests for `on_files` (excluding non-approved `portfolio/*.md`, marking approved items `NOT_IN_NAV`) and `on_page_markdown` (`portfolio/index.md` marker projection) in `tests/test_mkdocs_hooks_portfolio.py`
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Implement `render_portfolio_index_sections` and `project_portfolio_index` (`<!-- PORTFOLIO_ITEMS:AUTO -->`) in `src/scripts/portfolio_items.py`
-- [ ] T009 [US1] Update `on_files` and add `on_page_markdown` index projection plus `portfolio/*.md` approval/`NOT_IN_NAV` filtering in `src/scripts/mkdocs_hooks.py`
-- [ ] T010 [US1] Create unified two-track Portfolio landing page with `PUBLIC` banner, Enterprise Transformation track (BAT, BBC Studios), `<!-- PORTFOLIO_ITEMS:AUTO -->` marker, and canonical copyright footer in `docs/portfolio/index.md`
-- [ ] T011 [US1] Replace `Selected Work: selected-work.md` with `Portfolio: portfolio/index.md` (preserving 7 top-level tabs) and register `css/portfolio.css` under `extra_css` in `mkdocs.yml`
+- [X] T008 [US1] Implement `render_portfolio_index_sections` and `project_portfolio_index` (`<!-- PORTFOLIO_ITEMS:AUTO -->`) in `src/scripts/portfolio_items.py`
+- [X] T009 [US1] Update `on_files` and add `on_page_markdown` index projection plus `portfolio/*.md` approval/`NOT_IN_NAV` filtering in `src/scripts/mkdocs_hooks.py`
+- [X] T010 [US1] Create unified two-track Portfolio landing page with `PUBLIC` banner, Enterprise Transformation track (BAT, BBC Studios), `<!-- PORTFOLIO_ITEMS:AUTO -->` marker, and canonical copyright footer in `docs/portfolio/index.md`
+- [X] T011 [US1] Replace `Selected Work: selected-work.md` with `Portfolio: portfolio/index.md` (preserving 7 top-level tabs) and register `css/portfolio.css` under `extra_css` in `mkdocs.yml`
 
 **Checkpoint**: User Story 1 is functional and independently testable as the MVP landing experience.
 
@@ -83,13 +83,13 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T012 [P] [US2] Write failing unit tests for `render_portfolio_item_page` (Executive Proof Summary above `## Challenge`, conditional Live Demo CTA omission, `#system-architecture` jump link, preserved 4-section body order, optional Companion Deep Dives, closing Advisory CTA before copyright footer) in `tests/test_portfolio_items.py`
-- [ ] T013 [P] [US2] Write failing hook tests for `on_page_markdown` dynamic proof-strip and CTA rendering on approved `portfolio/<slug>.md` pages in `tests/test_mkdocs_hooks_portfolio.py`
+- [X] T012 [P] [US2] Write failing unit tests for `render_portfolio_item_page` (Executive Proof Summary above `## Challenge`, conditional Live Demo CTA omission, `#system-architecture` jump link, preserved 4-section body order, optional Companion Deep Dives, closing Advisory CTA before copyright footer) in `tests/test_portfolio_items.py`
+- [X] T013 [P] [US2] Write failing hook tests for `on_page_markdown` dynamic proof-strip and CTA rendering on approved `portfolio/<slug>.md` pages in `tests/test_mkdocs_hooks_portfolio.py`
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Implement `render_portfolio_item_page` (Executive Proof Summary, optional Companion Deep Dives, Closing Advisory CTA) in `src/scripts/portfolio_items.py`
-- [ ] T015 [US2] Wire `render_portfolio_item_page` into `on_page_markdown` for approved `portfolio/*.md` pages in `src/scripts/mkdocs_hooks.py`
+- [X] T014 [US2] Implement `render_portfolio_item_page` (Executive Proof Summary, optional Companion Deep Dives, Closing Advisory CTA) in `src/scripts/portfolio_items.py`
+- [X] T015 [US2] Wire `render_portfolio_item_page` into `on_page_markdown` for approved `portfolio/*.md` pages in `src/scripts/mkdocs_hooks.py`
 
 **Checkpoint**: User Stories 1 and 2 work together cleanly; scanners can inspect maturity, architecture, and demos in one click from the top of any case study.
 
@@ -105,21 +105,21 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T016 [P] [US3] Write failing unit tests for `validate_portfolio_items` covering `PORT-001`–`PORT-006` (`[TODO`, `PUBLIC` banner/footer, terminology, 4-section structure + Mermaid, duplicate `source_repo` across approved items, frontmatter/`related_links` file existence and `status: approved` check for `tech-blog/` targets), non-blocking draft exclusion, and `validate_governance.py` `main()` CLI non-zero exit on blocking portfolio findings vs. exit `0` on clean docs in `tests/test_portfolio_items.py`
+- [X] T016 [P] [US3] Write failing unit tests for `validate_portfolio_items` covering `PORT-001`–`PORT-006` (`[TODO`, `PUBLIC` banner/footer, terminology, 4-section structure + Mermaid, duplicate `source_repo` across approved items, frontmatter/`related_links` file existence and `status: approved` check for `tech-blog/` targets), non-blocking draft exclusion, and `validate_governance.py` `main()` CLI non-zero exit on blocking portfolio findings vs. exit `0` on clean docs in `tests/test_portfolio_items.py`
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Implement `validate_portfolio_items` (`PORT-001`–`PORT-006`, verifying `related_links` target existence and `status: approved` for `tech-blog/` targets) in `src/scripts/portfolio_items.py`
-- [ ] T018 [US3] Integrate `validate_portfolio_items` into `main()` with non-zero exit on blocking portfolio findings while preserving backwards-compatible non-portfolio checks in `src/scripts/validate_governance.py`
-- [ ] T019 [P] [US3] Curate and publish canonical CAS Live Demo case study (remove `[TODO]` bullets, keep unmeasured-baseline prose, add `status: approved`, `PUBLIC` banner, canonical footer, and companion links to `narratives/cas.md` and `tech-blog/posts/2026-05-17-deterministic-delta-extraction-before-semantic-ai-analysis.md`) from `tmp/portfolio-items/2026-12-15-continuous-architecture-governance-platform.md` to `docs/portfolio/2026-12-15-continuous-architecture-governance-platform.md`
-- [ ] T020 [P] [US3] Curate and publish canonical Publishing Workflow Live Demo case study (excluding superseded `2026-12-14-publishing-pipeline-that-can-refuse.md`; remove `[TODO]` bullets, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to claim-linting Tech Blog post) from `tmp/portfolio-items/2026-12-15-explicit-editorial-reasoning-publishing-workflow.md` to `docs/portfolio/2026-12-15-explicit-editorial-reasoning-publishing-workflow.md`
-- [ ] T021 [P] [US3] Curate and publish Career Projection Working System case study (add `status: approved`, `PUBLIC` banner, canonical footer, and companion links to career-projection and 4-layer Tech Blog posts) from `tmp/portfolio-items/2026-12-14-governed-career-projection-interview-playbooks.md` to `docs/portfolio/2026-12-14-governed-career-projection-interview-playbooks.md`
-- [ ] T022 [P] [US3] Curate and publish Structured Fit Scoring Working System case study (remove `[TODO]` bullets, add `status: approved`, `PUBLIC` banner, canonical footer) from `tmp/portfolio-items/2026-12-14-structured-fit-scoring-edge-evaluator.md` to `docs/portfolio/2026-12-14-structured-fit-scoring-edge-evaluator.md`
-- [ ] T023 [P] [US3] Curate and publish Evidence-Led Delivery Automation Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to `sop/ai-augmented-architecture.md`) from `tmp/portfolio-items/2026-12-15-chatgpt-career.md` to `docs/portfolio/2026-12-15-chatgpt-career.md`
-- [ ] T024 [P] [US3] Curate and publish Personal Operating System Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to the approved ClickUp POS Tech Blog post) from `tmp/portfolio-items/2026-12-15-chatgpt-personal-operating-system.md` to `docs/portfolio/2026-12-15-chatgpt-personal-operating-system.md`
-- [ ] T025 [P] [US3] Curate and publish Problem-First Research Agent Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer) from `tmp/portfolio-items/2026-12-15-chatgpt-problem-first-ai.md` to `docs/portfolio/2026-12-15-chatgpt-problem-first-ai.md`
-- [ ] T026 [P] [US3] Curate and publish Runner Agentic Intelligence Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to `narratives/runner-agentic-intelligence.md`) from `tmp/portfolio-items/2026-12-15-chatgpt-runner-ai.md` to `docs/portfolio/2026-12-15-chatgpt-runner-ai.md`
-- [ ] T027 [P] [US3] Create repeatable `<3-minute` curation runbook skill in `.agents/skills/publish-portfolio-item/SKILL.md`
+- [X] T017 [US3] Implement `validate_portfolio_items` (`PORT-001`–`PORT-006`, verifying `related_links` target existence and `status: approved` for `tech-blog/` targets) in `src/scripts/portfolio_items.py`
+- [X] T018 [US3] Integrate `validate_portfolio_items` into `main()` with non-zero exit on blocking portfolio findings while preserving backwards-compatible non-portfolio checks in `src/scripts/validate_governance.py`
+- [X] T019 [P] [US3] Curate and publish canonical CAS Live Demo case study (remove `[TODO]` bullets, keep unmeasured-baseline prose, add `status: approved`, `PUBLIC` banner, canonical footer, and companion links to `narratives/cas.md` and `tech-blog/posts/2026-05-17-deterministic-delta-extraction-before-semantic-ai-analysis.md`) from `tmp/portfolio-items/2026-12-15-continuous-architecture-governance-platform.md` to `docs/portfolio/2026-12-15-continuous-architecture-governance-platform.md`
+- [X] T020 [P] [US3] Curate and publish canonical Publishing Workflow Live Demo case study (excluding superseded `2026-12-14-publishing-pipeline-that-can-refuse.md`; remove `[TODO]` bullets, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to claim-linting Tech Blog post) from `tmp/portfolio-items/2026-12-15-explicit-editorial-reasoning-publishing-workflow.md` to `docs/portfolio/2026-12-15-explicit-editorial-reasoning-publishing-workflow.md`
+- [X] T021 [P] [US3] Curate and publish Career Projection Working System case study (add `status: approved`, `PUBLIC` banner, canonical footer, and companion links to career-projection and 4-layer Tech Blog posts) from `tmp/portfolio-items/2026-12-14-governed-career-projection-interview-playbooks.md` to `docs/portfolio/2026-12-14-governed-career-projection-interview-playbooks.md`
+- [X] T022 [P] [US3] Curate and publish Structured Fit Scoring Working System case study (remove `[TODO]` bullets, add `status: approved`, `PUBLIC` banner, canonical footer) from `tmp/portfolio-items/2026-12-14-structured-fit-scoring-edge-evaluator.md` to `docs/portfolio/2026-12-14-structured-fit-scoring-edge-evaluator.md`
+- [X] T023 [P] [US3] Curate and publish Evidence-Led Delivery Automation Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to `sop/ai-augmented-architecture.md`) from `tmp/portfolio-items/2026-12-15-chatgpt-career.md` to `docs/portfolio/2026-12-15-chatgpt-career.md`
+- [X] T024 [P] [US3] Curate and publish Personal Operating System Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to the approved ClickUp POS Tech Blog post) from `tmp/portfolio-items/2026-12-15-chatgpt-personal-operating-system.md` to `docs/portfolio/2026-12-15-chatgpt-personal-operating-system.md`
+- [X] T025 [P] [US3] Curate and publish Problem-First Research Agent Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer) from `tmp/portfolio-items/2026-12-15-chatgpt-problem-first-ai.md` to `docs/portfolio/2026-12-15-chatgpt-problem-first-ai.md`
+- [X] T026 [P] [US3] Curate and publish Runner Agentic Intelligence Architecture Blueprint (remove `[TODO]` bullet, add `status: approved`, `PUBLIC` banner, canonical footer, and companion link to `narratives/runner-agentic-intelligence.md`) from `tmp/portfolio-items/2026-12-15-chatgpt-runner-ai.md` to `docs/portfolio/2026-12-15-chatgpt-runner-ai.md`
+- [X] T027 [P] [US3] Create repeatable `<3-minute` curation runbook skill in `src/skills/publish-portfolio-item/SKILL.md` and deploy to `.agents/skills/publish-portfolio-item/SKILL.md`
 
 **Checkpoint**: All 8 curated case studies are live, deduplicated, and protected by deterministic governance validation.
 
@@ -135,14 +135,14 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T028 [P] [US4] Write failing hook test confirming `selected-work.md` remains built with `InclusionLevel.NOT_IN_NAV` in `tests/test_mkdocs_hooks_portfolio.py`
+- [X] T028 [P] [US4] Write failing hook test confirming `selected-work.md` remains built with `InclusionLevel.NOT_IN_NAV` in `tests/test_mkdocs_hooks_portfolio.py`
 
 ### Implementation for User Story 4
 
-- [ ] T029 [US4] Mark `selected-work.md` as `InclusionLevel.NOT_IN_NAV` in `src/scripts/mkdocs_hooks.py` and convert `docs/selected-work.md` into the static redirect stub to `../portfolio/` (keeping redirect markup compact so the `PUBLIC` banner sits within the first 500 chars of the body for `validate_ip_governance`, plus canonical link, meta refresh, JS fallback, clickable fallback, and canonical footer)
-- [ ] T030 [P] [US4] Update Home page featured section heading to `Portfolio`, update cards to balanced 2+2 mix (BAT, BBC Studios, CAS Live Demo, Publishing Workflow Live Demo), and add `Explore Full Portfolio` link to `portfolio/index.md` in `docs/index.md`
-- [ ] T031 [P] [US4] Update `docs/selected-work.md` reference to `docs/portfolio/index.md` in `docs/diagrams/architecture.md`
-- [ ] T032 [P] [US4] Update Selected Work link and summary to `/portfolio/` in `llms.txt`
+- [X] T029 [US4] Mark `selected-work.md` as `InclusionLevel.NOT_IN_NAV` in `src/scripts/mkdocs_hooks.py` and convert `docs/selected-work.md` into the static redirect stub to `../portfolio/` (keeping redirect markup compact so the `PUBLIC` banner sits within the first 500 chars of the body for `validate_ip_governance`, plus canonical link, meta refresh, JS fallback, clickable fallback, and canonical footer)
+- [X] T030 [P] [US4] Update Home page featured section heading to `Portfolio`, update cards to balanced 2+2 mix (BAT, BBC Studios, CAS Live Demo, Publishing Workflow Live Demo), and add `Explore Full Portfolio` link to `portfolio/index.md` in `docs/index.md`
+- [X] T031 [P] [US4] Update `docs/selected-work.md` reference to `docs/portfolio/index.md` in `docs/diagrams/architecture.md`
+- [X] T032 [P] [US4] Update Selected Work link and summary to `/portfolio/` in `llms.txt`
 
 **Checkpoint**: Legacy `/selected-work/` URLs, Home page, internal diagrams, and `llms.txt` all resolve cleanly to `/portfolio/`.
 
@@ -152,9 +152,9 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 **Purpose**: End-to-end validation across unit tests, strict MkDocs build, IP/terminology governance, rendered HTML inspection, and CAS governance.
 
-- [ ] T033 Run full unit and integration test suite via `.venv/bin/pytest tests/ -v` and verify zero regressions across all test files in `tests/`
-- [ ] T034 Run full strict MkDocs build and governance validation via `bash src/scripts/run_governance.sh` and inspect rendered HTML outputs per `specs/007-portfolio-section/quickstart.md`
-- [ ] T035 Run CAS governance compliance checks via `cas governance lint --target-dir .`, `cas governance verify-diff --target-dir .`, `cas governance review-pr --target-dir .`, and the read-only Fresh-Context Verifier subagent (`.agents/subagents/verifier.md`) across all modified files
+- [X] T033 Run full unit and integration test suite via `.venv/bin/pytest tests/ -v` and verify zero regressions across all test files in `tests/`
+- [X] T034 Run full strict MkDocs build and governance validation via `bash src/scripts/run_governance.sh` and inspect rendered HTML outputs per `specs/007-portfolio-section/quickstart.md`
+- [X] T035 Run CAS governance compliance checks via `cas governance lint --target-dir .`, `cas governance verify-diff --target-dir .`, `cas governance review-pr --target-dir .`, and the read-only Fresh-Context Verifier subagent (`.agents/subagents/verifier.md`) across all modified files
 
 ---
 
@@ -180,7 +180,7 @@ description: "Dependency-ordered TDD task list for Proof-First Unified Portfolio
 
 - `T002` (`docs/css/portfolio.css`) can run alongside `T001`/`T003`.
 - `T006` and `T007` (US1 unit + hook tests) can run in parallel; `T012` and `T013` (US2 tests) can run in parallel.
-- `T019`–`T027` (all 8 curated portfolio files + `.agents/skills/publish-portfolio-item/SKILL.md`) touch independent files and can run in parallel.
+- `T019`–`T027` (all 8 curated portfolio files + `src/skills/publish-portfolio-item/SKILL.md`) touch independent files and can run in parallel.
 - `T030`, `T031`, and `T032` (`docs/index.md`, `docs/diagrams/architecture.md`, `llms.txt`) touch independent files and can run in parallel.
 
 ---
@@ -197,7 +197,7 @@ T023: docs/portfolio/2026-12-15-chatgpt-career.md
 T024: docs/portfolio/2026-12-15-chatgpt-personal-operating-system.md
 T025: docs/portfolio/2026-12-15-chatgpt-problem-first-ai.md
 T026: docs/portfolio/2026-12-15-chatgpt-runner-ai.md
-T027: .agents/skills/publish-portfolio-item/SKILL.md
+T027: src/skills/publish-portfolio-item/SKILL.md
 ```
 
 ---

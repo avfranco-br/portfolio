@@ -95,8 +95,8 @@ docs/
 
 mkdocs.yml                      # [MODIFY] Replace Selected Work tab with Portfolio: portfolio/index.md; register css/portfolio.css
 llms.txt                        # [MODIFY] Update Selected Work link/summary to /portfolio/
-.agents/skills/publish-portfolio-item/
-└── SKILL.md                    # [NEW] Repeatable <3-minute portfolio curation runbook
+src/skills/publish-portfolio-item/
+└── SKILL.md                    # [NEW] Repeatable <3-minute portfolio curation runbook (deployed to .agents/skills/)
 ```
 
 **Structure Decision**: Reuse the repository's existing `src/scripts/`, `tests/`, `docs/`, and `.agents/skills/` layout directly. Store approved and draft case studies flat under `docs/portfolio/<slug>.md` so MkDocs natively serves them at `/portfolio/<slug>/` while keeping them excluded from left sidebar navigation (`InclusionLevel.NOT_IN_NAV`).

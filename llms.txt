@@ -12,7 +12,7 @@ This portfolio explores the intersection of enterprise architecture, operational
 
 - [Architecture Philosophy](https://avfranco-br.github.io/portfolio/architecture-philosophy/): Operating principles for architecture, governance, and AI native delivery in complex enterprises.
 - [About](https://avfranco-br.github.io/portfolio/about/): Career narrative and architectural operating philosophy.
-- [Selected Work](https://avfranco-br.github.io/portfolio/selected-work/): Curated portfolio of representative enterprise transformation initiatives.
+- [Portfolio](https://avfranco-br.github.io/portfolio/portfolio/): Unified portfolio combining enterprise transformation engagements with evidence-led AI and governance systems.
 - [Contact](https://avfranco-br.github.io/portfolio/contact/): Open to dialogue on architecture, governance, and AI native delivery.
 
 ## Enterprise Transformation Narratives

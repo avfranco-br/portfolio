@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-15
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Handoff summary from .specify/assessments/portfolio-section/decision.md (Option B — Proof-First Unified Portfolio), plus user-confirmed clarifications on canonical selection, placeholder policy, and legacy link continuity."
 
@@ -136,3 +136,9 @@ Visitors arriving via legacy `/selected-work/` URLs (bookmarks, external profile
 - Existing long-form essays under `Architecture & Governance` and `Tech Blog` remain in place without rewriting or automated reverse back-linking in v1.
 - The portfolio remains a static, single-maintainer site aligned with Constitution Principle IV (preferring lightweight, native platform capabilities over heavy custom code or external runtime services).
 - Baseline visitor traffic and conversion numbers from existing site analytics are not yet exported into the repository and will be captured alongside post-launch monitoring.
+
+## Implementation Traceability
+
+- `[A] src/scripts/portfolio_items.py:1` — Domain models, maturity-tier and summary derivation, deterministic band sorting, landing/item projection, and `PORT-001`–`PORT-006` governance validation (`FR-002`–`FR-010`, `FR-014`).
+- `[A] src/scripts/mkdocs_hooks.py:1` — Approval filtering, `NOT_IN_NAV` inclusion for portfolio items and legacy redirect stub, and dynamic projection hooks (`FR-001`, `FR-005`–`FR-008`, `FR-012`).
+- `[A] src/scripts/validate_governance.py:1` — Blocking CLI enforcement for `PORT-001`–`PORT-006` portfolio findings (`FR-009`, `FR-010`, `SC-001`).

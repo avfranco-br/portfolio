@@ -9,7 +9,7 @@ This diagram captures the **three-layer model** of the portfolio platform: a con
 flowchart TB
     subgraph L1["Layer 1 — Content Site (MkDocs Material)"]
         direction TB
-        A1["docs/index.md, docs/about.md<br/>docs/architecture-philosophy.md<br/>docs/selected-work.md, docs/contact.md"]
+        A1["docs/index.md, docs/about.md<br/>docs/architecture-philosophy.md<br/>docs/portfolio/index.md, docs/contact.md"]
         A2["docs/narratives/<br/>6 long-form case studies"]
         A3["docs/assets/<br/>images, favicon"]
         A4["docs/diagrams/<br/>Mermaid sources"]
