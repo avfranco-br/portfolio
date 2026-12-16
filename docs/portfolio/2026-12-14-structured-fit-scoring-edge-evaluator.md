@@ -66,6 +66,10 @@ flowchart LR
 
 *System architecture of `jev-evaluator-worker` as implemented in `src/index.ts`, showing direct UI serving from `src/ui.ts`, credit-gated domain routes (with `src/attack-engine.ts` ahead of `/30-day-attack`), the legacy route bypass, and the Workers AI binding to `typesafe/jev`.*
 
+## Live Demonstration
+
+[Ideas-to-Life JEV AI Evaluator Showcase](https://jev.ideas-to-life.ai/)
+
 ---
 
 *© 2026 Alexandre Franco. Ideas-to-Life. All rights reserved.*

@@ -108,6 +108,10 @@ flowchart LR
 
 This is the proposed operating model: qualifying real delivery friction, separating deterministic and AI-assisted work, producing evidence before judgement, and retaining human accountability for the final deliverable.
 
+## Live Demonstration
+
+[Ideas-to-Life EA Practice Automation Showcase](https://sop-lab.ideas-to-life.ai/)
+
 ---
 
 *© 2026 Alexandre Franco. Ideas-to-Life. All rights reserved.*
