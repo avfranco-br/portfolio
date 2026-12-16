@@ -1,0 +1,99 @@
+{
+  "project": "ideas-to-life-cas",
+  "branch": "main",
+  "feature_dir": "specs/005-sop-structure-reorg",
+  "sdlc_profile": "speckit",
+  "stage": 5,
+  "stage_name": "Stage 5: Architecture Linter",
+  "start_time": 1797377435.234724,
+  "updated_at": 1797378207.781659,
+  "gates": {
+    "lint": {
+      "name": "lint",
+      "status": "PASSED",
+      "details": "0 violations",
+      "timestamp": 1797377614.91239
+    }
+  },
+  "checklist": {
+    "spec_md": false,
+    "plan_md": false,
+    "tasks_md": false,
+    "tests": false,
+    "src": false
+  },
+  "events": [
+    {
+      "timestamp": 1797377435.2378082,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377435.328416,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377448.519428,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377448.821792,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377488.42396,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377489.3651829,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377489.5524302,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377489.977718,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377612.919281,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377614.373173,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377614.4150348,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    },
+    {
+      "timestamp": 1797377614.91239,
+      "gate": "lint",
+      "status": "PASSED",
+      "details": "0 violations"
+    }
+  ]
+}

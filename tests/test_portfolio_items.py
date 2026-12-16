@@ -357,6 +357,29 @@ def test_render_portfolio_item_page_without_demo_or_companions():
     assert rendered.index('class="portfolio-cta"') < rendered.index("*© 2026 Alexandre Franco.")
 
 
+def test_render_portfolio_item_page_enhances_mermaid_diagrams():
+    raw = _sample_markdown(
+        title="Diagram Test",
+        source_repo="repo-diag",
+    )
+    item = parse_portfolio_item(raw, "portfolio/diagram-test.md")
+    assert item is not None
+
+    rendered = render_portfolio_item_page(item.body, item)
+    assert '<div class="portfolio-diagram-frame" markdown="1">' in rendered
+    assert "```mermaid\nflowchart TB\n" in rendered
+    assert "flowchart LR" not in rendered
+    assert "A[In] --> B[Out]" in rendered
+
+    # Non-LR diagrams stay unchanged in orientation while still framed
+    seq_raw = raw.replace("flowchart LR\n  A[In] --> B[Out]", "sequenceDiagram\n  A->>B: Ping")
+    seq_item = parse_portfolio_item(seq_raw, "portfolio/seq-test.md")
+    assert seq_item is not None
+    seq_rendered = render_portfolio_item_page(seq_item.body, seq_item)
+    assert '<div class="portfolio-diagram-frame" markdown="1">' in seq_rendered
+    assert "```mermaid\nsequenceDiagram\n" in seq_rendered
+
+
 def test_validate_portfolio_items_draft_with_todos_is_non_blocking(docs_tree: Path, policy_clean: Path):
     portfolio_dir = docs_tree / "portfolio"
     portfolio_dir.mkdir()

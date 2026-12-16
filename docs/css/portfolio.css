@@ -87,3 +87,28 @@
   gap: 0.65rem;
   margin: 0;
 }
+
+/* Crisp light canvas + Shadow-DOM-piercing Mermaid custom properties */
+.portfolio-diagram-frame {
+  background-color: #ffffff;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin: 1.25rem 0 1.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color--lighter: #cbd5e1;
+  --md-default-fg-color--lightest: #f8fafc;
+  --md-mermaid-label-fg-color: #0f172a;
+  --md-mermaid-label-bg-color: #ffffff;
+  --md-mermaid-edge-color: #475569;
+  --md-mermaid-node-bg-color: #eef2ff;
+  --md-mermaid-node-fg-color: #3f51b5;
+}
+
+.portfolio-diagram-frame .mermaid {
+  margin: 0;
+  padding: 0;
+}

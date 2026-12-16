@@ -109,7 +109,7 @@ The diagram shows how human approval gates entry into governed knowledge, while 
 
 ## Live Demonstration
 
-[Ideas-to-Life CAS Cookpit Showcase](https://cas-cookpit-showcase.avfranco.workers.dev/)
+[Ideas-to-Life CAS Cookpit Showcase](https://cas-cockpit-showcase.avfranco.workers.dev/)
 
 ---
 

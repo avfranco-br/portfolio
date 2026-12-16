@@ -31,6 +31,8 @@ _MARKDOWN_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _CHALLENGE_HEADING_RE = re.compile(r"^##\s+Challenge\b", re.MULTILINE)
 _FOOTER_DIVIDER_RE = re.compile(r"\n---\s*\n+\*©[^\n]*\*\s*$")
+_MERMAID_BLOCK_RE = re.compile(r"```mermaid\s*\n(.*?)\n```", re.DOTALL)
+_FLOWCHART_LR_RE = re.compile(r"^(\s*(?:flowchart|graph)\s+)LR\b")
 _PUBLIC_BANNER_RE = re.compile(
     r">\s*\[!NOTE\]\s*\n>\s*\*\*Classification Level\*\*:\s*`PUBLIC`",
     re.IGNORECASE,
@@ -383,9 +385,24 @@ def _render_companion_and_cta(item: PortfolioItem) -> str:
     return "\n\n".join(blocks)
 
 
+def _enhance_mermaid_diagrams(body: str) -> str:
+    """Convert wide LR flowcharts to TB and frame Mermaid blocks for high-contrast rendering."""
+
+    def _replace_block(match: re.Match[str]) -> str:
+        diagram = _FLOWCHART_LR_RE.sub(r"\1TB", match.group(1), count=1)
+        return (
+            '<div class="portfolio-diagram-frame" markdown="1">\n\n'
+            f"```mermaid\n{diagram}\n```\n\n"
+            "</div>"
+        )
+
+    return _MERMAID_BLOCK_RE.sub(_replace_block, body)
+
+
 def render_portfolio_item_page(markdown_body: str, item: PortfolioItem) -> str:
     """Inject Executive Proof Summary above `## Challenge` and Companion/CTA before footer."""
     _, body = _split_frontmatter(markdown_body)
+    body = _enhance_mermaid_diagrams(body)
     proof_strip = _render_proof_strip(item)
 
     challenge_match = _CHALLENGE_HEADING_RE.search(body)
